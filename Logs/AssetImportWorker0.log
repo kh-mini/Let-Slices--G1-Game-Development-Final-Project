@@ -17,6 +17,18 @@ Date: 2026-12-16T07:29:18Z
 [Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-U-ser" (connect: 0.00s, validation: 0.01s, handshake: 0.04s)
 [Licensing::IpcConnector] Successfully connected to: "LicenseClient-U-ser-notifications" at "2026-12-16T07:29:18.6774697Z"
 [Licensing::Module] Licensing Background thread has ended after 0.05s
+Unity Editor version:    6000.3.8f1 (1c7db571dde0)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+macOS version:           Version 26.6.2 (Build 25G83)
+Darwin version:          25.6.0
+Architecture:            arm64
+Running under Rosetta:   NO
+Available memory:        16384 MB
+Date:                    2026-12-16T08:10:55Z
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mac" at "2026-12-16T08:10:55.579949Z"
 
 COMMAND LINE ARGUMENTS:
 C:\Program Files\Unity\Hub\Editor\6000.3.8f1\Editor\Unity.exe
