@@ -12,38 +12,44 @@ Date:                    2026-12-14T07:32:03Z
 [Licensing::IpcConnector] Successfully connected to: "LicenseClient-mac" at "2026-12-14T07:32:03.357414Z"
 
 COMMAND LINE ARGUMENTS:
-/Applications/6000.3.8f1/Unity.app/Contents/MacOS/Unity
+C:\Program Files\Unity\Hub\Editor\6000.3.8f1\Editor\Unity.exe
 -adb2
 -batchMode
 -noUpm
 -name
 AssetImportWorker1
 -projectPath
-/Users/mac/Documents/GitHub/Let Slice!
+D:/CADT_YEAR3_TERM1/Game_Developement/Lets_Slice
 -logFile
 Logs/AssetImportWorker1.log
 -srvPort
 65161
 -licensingIpc
-LicenseClient-mac
+LicenseClient-U-ser
 -job-worker-count
-4
+5
 -background-job-worker-count
 8
 -gc-helper-count
 1
--name AssetImport
-Successfully changed project path to: /Users/mac/Documents/GitHub/Let Slice!
-/Users/mac/Documents/GitHub/Let Slice!
+-name
+AssetImport
+Successfully changed project path to: D:/CADT_YEAR3_TERM1/Game_Developement/Lets_Slice
+D:/CADT_YEAR3_TERM1/Game_Developement/Lets_Slice
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-gfx=262144"
     "memorysetup-allocator-temp-initial-block-size-main=262144"
     "memorysetup-allocator-temp-initial-block-size-worker=262144"
     "memorysetup-temp-allocator-size-background-worker=32768"
     "memorysetup-temp-allocator-size-job-worker=262144"
     "memorysetup-temp-allocator-size-preload-manager=33554432"
-    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
-    "memorysetup-temp-allocator-size-audio-worker=65536"
-    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-bucket-allocator-granularity=16"
     "memorysetup-bucket-allocator-bucket-count=8"
     "memorysetup-bucket-allocator-block-size=33554432"
@@ -74,9 +80,9 @@ Player connection [8441520512]  Target information:
 
 Player connection [8441520512]  * "[IP] 172.23.3.158 [Port] 0 [Flags] 2 [Guid] 2851562729 [EditorId] 2851562729 [Version] 1048832 [Id] OSXEditor(0,Ketima.local) [Debug] 1 [PackageName] OSXEditor [ProjectName] Editor" 
 
-Player connection [8441520512] Host joined multi-casting on [225.0.0.222:54997]...
-Player connection [8441520512] Host joined alternative multi-casting on [225.0.0.222:34997]...
-JobSystem: Creating JobQueue using job-worker-count value 4
+Player connection [10376] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [10376] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 5
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
 [Physics::Module] Id: 0xdecafbad
@@ -90,8 +96,8 @@ Library Redirect Path: Library/
 Refreshing native plugins compatible for Editor in 2.15 ms, found 1 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Initialize engine version: 6000.3.8f1 (1c7db571dde0)
-[Subsystems] Discovering subsystems at path /Applications/6000.3.8f1/Unity.app/Contents/Resources/UnitySubsystems
-[Subsystems] Discovering subsystems at path /Users/mac/Documents/GitHub/Let Slice!/Assets
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.3.8f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/CADT_YEAR3_TERM1/Game_Developement/Lets_Slice/Assets
 GfxDevice: creating device client; kGfxThreadingModeNonThreaded
  preferred device: Apple M5 (high power)
 Metal devices available: 1
@@ -110,15 +116,6 @@ Mono path[1] = '/Applications/6000.3.8f1/Unity.app/Contents/Resources/Scripting/
 Mono config path = '/Applications/6000.3.8f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/etc'
 Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56115
 Begin MonoManager ReloadAssembly
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.17.4+4293ba1
-  Session Id:              cb0acaea780d42c3b22e4a1401032326
-  Correlation Id:          c27f2af4b3fa40adda58e703adb33db5
-  External correlation Id: 8176849471686151911
-  Machine Id:              ZgONnFVUls262Kljc5eMhkPQmK4=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-mac" (connect: 0.00s, validation: 0.00s, handshake: 0.74s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-mac-notifications" at "2026-12-14T07:32:04.098041Z"
-[Licensing::Module] Licensing Background thread has ended after 0.74s
 Registering precompiled unity dll's ...
 Register platform support module: /Applications/6000.3.8f1/Unity.app/Contents/PlaybackEngines/MacStandaloneSupport/UnityEditor.OSXStandalone.Extensions.dll
 [Licensing::Client] Successfully resolved entitlement details
@@ -168,7 +165,6 @@ Domain Reload Profiling: 829ms
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
 		AwakeInstancesAfterBackupRestoration (0ms)
-[CoreBusinessMetrics] Unexpected thread when updating session info.
 ========================================================================
 Worker process is ready to serve import requests
 Import Worker Mode flag is 0x00
@@ -188,7 +184,7 @@ Mono: successfully reloaded assembly
 Domain Reload Profiling: 1201ms
 	BeginReloadAssembly (109ms)
 		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (4ms)
+		DisableScriptedObjects (7ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
 		CreateAndSetChildDomain (21ms)
@@ -911,11 +907,11 @@ Mono: successfully reloaded assembly
 Domain Reload Profiling: 1152ms
 	BeginReloadAssembly (162ms)
 		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (8ms)
+		DisableScriptedObjects (4ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (48ms)
-	RebuildCommonClasses (28ms)
+		CreateAndSetChildDomain (55ms)
+	RebuildCommonClasses (35ms)
 	RebuildNativeTypeToScriptingClass (11ms)
 	initialDomainReloadingComplete (18ms)
 	LoadAllAssembliesAndSetupDomain (318ms)
@@ -955,6 +951,22 @@ Total: 6.852959 ms (FindLiveObjects: 0.301208 ms CreateObjectMapping: 0.172458 m
 
 Prepare: number of updated asset objects reloaded= 0
 ========================================================================
+Received Import Request.
+  Time since last request: 861.847759 seconds.
+  path: Assets/Scenes/MainMenu.unity
+  artifactKey: Guid(0fdf60a2570184fb6801e4def889629b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scenes/MainMenu.unity using Guid(0fdf60a2570184fb6801e4def889629b) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: 'f64768697d1c75a4ed80764e77369de1') in 0.075370167 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000087 seconds.
+  path: Assets/Scenes/GameScene.unity
+  artifactKey: Guid(99c9720ab356a0642a771bea13969a05) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scenes/GameScene.unity using Guid(99c9720ab356a0642a771bea13969a05) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (artifact id: '2d756bc371685e35986e6de628e35884') in 0.0025915 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
 Received Prepare
 Begin MonoManager ReloadAssembly
 Thread 0x16d107000 may have been prematurely finalized
@@ -989,9 +1001,9 @@ Domain Reload Profiling: 1149ms
 	FinalizeReload (560ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (422ms)
+		SetupLoadedEditorAssemblies (567ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (6ms)
+			InitializePlatformSupportModulesInManaged (1ms)
 			SetLoadedEditorAssemblies (4ms)
 			BeforeProcessingInitializeOnLoad (135ms)
 			ProcessInitializeOnLoadAttributes (234ms)
