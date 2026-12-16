@@ -463,6 +463,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectGenerator
   cakePrefabs:
   - {fileID: 6045339920561101117, guid: b6543d5bd03514e47a4877de38fc4650, type: 3}
+  - {fileID: 2569209244682724746, guid: f519423c6496c4718bb4b3bd1219746e, type: 3}
+  - {fileID: 3317708669974868381, guid: ad857bec735df44bba0c05b2246eb812, type: 3}
   spawnInterval: 1.5
   spawnXRange: 3.5
   spawnY: -5.5
