@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Let-Slices--G1-Game-Development-Final-Project.slnx"
+    "dotnet.defaultSolution": "Lets_Slice.slnx"
 }
