@@ -145,7 +145,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 400079973}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ac77d2c2419d4544a9c9ee26628ad1d, type: 3}
+  m_Script: {fileID: 11500000, guid: 5c2bfa3babdbe654bb87f8d963879ddf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
 --- !u!4 &400079975
@@ -770,9 +770,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 400079974}
+      - m_Target: {fileID: 11500000, guid: 5c2bfa3babdbe654bb87f8d963879ddf, type: 3}
         m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
-        m_MethodName: PlayGame
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
