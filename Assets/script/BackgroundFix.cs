@@ -9,6 +9,7 @@ public class BackgroundFit : MonoBehaviour
     {
         if (cam == null) cam = Camera.main;
         if (cam == null) return;
+        transform.position = new Vector3(cam.transform.position.x, cam.transform.position.y, transform.position.z);
 
         // Size of the camera's view at the background's distance
         float dist = Mathf.Abs(transform.position.z - cam.transform.position.z);
