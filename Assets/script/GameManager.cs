@@ -158,7 +158,8 @@ public class GameManager : MonoBehaviour
     }
     public void RestartGame()
     {
-        NewGame();
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void NewGame()
