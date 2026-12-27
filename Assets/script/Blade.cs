@@ -56,14 +56,18 @@ public class Blade : MonoBehaviour
 
         transform.position = position;
 
-        slicing = true;
+               slicing = true;
         sliceCollider.enabled = true;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.PlayCutSound();
 
         if (sliceTrail != null)
         {
             sliceTrail.Clear();
             sliceTrail.enabled = true;
         }
+
     }
 
     private void ContinueSlice()

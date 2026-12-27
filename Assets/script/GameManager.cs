@@ -1,6 +1,8 @@
 using System.Collections;
 using TMPro;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -38,6 +40,9 @@ public class GameManager : MonoBehaviour
 
     private bool isRecovering;
     private const string HighScoreKey = "HighScore";
+    
+    public AudioSource audioSource;
+    public AudioClip cutSound;
 
     private void Awake()
     {
@@ -136,17 +141,21 @@ public class GameManager : MonoBehaviour
         spawner.enabled = false;
 
         if (finalScoreText != null)
-            finalScoreText.text = "Score: " + Score;
+            finalScoreText.text = Score.ToString();
 
         if (gameOverHighScoreText != null)
-            gameOverHighScoreText.text = "Best: " + HighScore;
+            gameOverHighScoreText.text = HighScore.ToString();
 
         if (gameOverPanel != null)
             gameOverPanel.SetActive(true);
 
         Time.timeScale = 0f;
-    }
+       
+        scoreText.enabled = false; 
+        highScoreText.enabled = false;
+    
 
+    }
     public void RestartGame()
     {
         NewGame();
@@ -176,9 +185,17 @@ public class GameManager : MonoBehaviour
         UpdateScoreUI();
         UpdateKnifeUI();
         UpdateMissUI();
+       
 
         blade.enabled = true;
         spawner.enabled = true;
+    }
+    public void PlayCutSound()
+    {
+        if (audioSource != null && cutSound != null)
+        {
+            audioSource.PlayOneShot(cutSound);
+        }
     }
 
     private void ClearScene()
@@ -233,6 +250,11 @@ public class GameManager : MonoBehaviour
         text.transform.localScale *= scale;
         text.Setup(message, color);
     }
+
+    public void Gohome()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
     public void QuitGame()
     {
         Application.Quit();
@@ -240,4 +262,6 @@ public class GameManager : MonoBehaviour
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
     }
+
 }
+
