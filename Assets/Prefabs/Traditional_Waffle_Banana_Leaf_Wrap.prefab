@@ -100,8 +100,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Fruit
   whole: {fileID: 919132149155446097, guid: 67cf308430d68874a8c7f576a0937adb, type: 3}
   sliced: {fileID: 2678005741537344718, guid: d01e894202a4ea44e91dbf7afa475f13, type: 3}
-  points: 10
+  points: 3
   juiceEffect: {fileID: 0}
+  missOffset: 1
 --- !u!54 &6329756621121268334
 Rigidbody:
   m_ObjectHideFlags: 0
