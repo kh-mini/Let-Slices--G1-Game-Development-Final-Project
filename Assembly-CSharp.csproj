@@ -50,6 +50,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\script\PopupAnimator.cs" />
+    <Compile Include="Assets\script\BackgroundFix.cs" />
     <Compile Include="Assets\script\Blade.cs" />
     <Compile Include="Assets\script\Spawner.cs" />
     <Compile Include="Assets\script\MainMenuController.cs" />
