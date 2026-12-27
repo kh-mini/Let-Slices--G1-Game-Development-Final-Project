@@ -100,7 +100,7 @@ public class Fruit : MonoBehaviour
         slicedInstance.transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
         // The two halves disappear after a few seconds
-        Destroy(slicedInstance, 3f);
+        slicedInstance.AddComponent<DestroyWhenOffScreen>().margin = 2f;
 
         // Push the two pieces apart
         Rigidbody[] pieces = slicedInstance.GetComponentsInChildren<Rigidbody>();

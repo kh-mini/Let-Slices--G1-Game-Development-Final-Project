@@ -55,6 +55,7 @@
     <Compile Include="Assets\script\Spawner.cs" />
     <Compile Include="Assets\script\PauseManager.cs" />
     <Compile Include="Assets\script\MainMenuController.cs" />
+    <Compile Include="Assets\script\DestroyWhenOffScreen.cs" />
     <Compile Include="Assets\script\Fruit.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\NewEmptyCSharpScript.cs" />
