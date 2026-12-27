@@ -20,7 +20,10 @@ public class Plate : MonoBehaviour
                 GetComponent<Collider>().enabled = false;
 
                 if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.ShowFloatingText(transform.position, "BOOM!", new Color(0.85f, 0.1f, 0.1f), 1.5f);
                     GameManager.Instance.LoseKnife();
+                }
             }
         }
     }

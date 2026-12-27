@@ -83,7 +83,10 @@ public class Fruit : MonoBehaviour
         isSliced = true;
 
         if (GameManager.Instance != null)
+        {
             GameManager.Instance.AddScore(points);
+            GameManager.Instance.ShowFloatingText(transform.position, "+" + points, new Color(0.1f, 0.6f, 0.2f));
+        }
 
         Vector3 originalVelocity = fruitRigidbody.linearVelocity;
 

@@ -27,6 +27,9 @@ public class GameManager : MonoBehaviour
     public TMP_Text finalScoreText;
     public TMP_Text gameOverHighScoreText;
 
+    [Header("Floating text")]
+    public FloatingText floatingTextPrefab;
+
     public int Score { get; private set; }
     public int HighScore { get; private set; }
     public int Knives { get; private set; }
@@ -164,9 +167,9 @@ public class GameManager : MonoBehaviour
         isRecovering = false;
 
         if (gameOverPanel != null)
-        {   
-        gameOverPanel.SetActive(false);
-        SetHudVisible(true);
+        {
+            gameOverPanel.SetActive(false);
+            SetHudVisible(true);
         }
         if (knifeLostPopup != null) knifeLostPopup.SetActive(false);
 
@@ -211,9 +214,30 @@ public class GameManager : MonoBehaviour
             missText.text = "Misses left: " + MissesLeft;
     }
     private void SetHudVisible(bool visible)
-{
-    if (scoreText != null) scoreText.gameObject.SetActive(visible);
-    if (highScoreText != null) highScoreText.gameObject.SetActive(visible);
-    if (missText != null) missText.gameObject.SetActive(visible);
-}
+    {
+        if (scoreText != null) scoreText.gameObject.SetActive(visible);
+        if (highScoreText != null) highScoreText.gameObject.SetActive(visible);
+        if (missText != null) missText.gameObject.SetActive(visible);
+    }
+    public void ShowFloatingText(Vector3 position, string message, Color color, float scale = 1f)
+    {
+        if (floatingTextPrefab == null) return;
+
+        // Slightly toward the camera so it draws in front of the snacks
+        FloatingText text = Instantiate(
+            floatingTextPrefab,
+            position + Vector3.back,
+            Quaternion.identity
+        );
+
+        text.transform.localScale *= scale;
+        text.Setup(message, color);
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
 }
