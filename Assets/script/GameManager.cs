@@ -1,6 +1,8 @@
 using System.Collections;
 using TMPro;
+using Unity.VectorGraphics;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -136,17 +138,16 @@ public class GameManager : MonoBehaviour
         spawner.enabled = false;
 
         if (finalScoreText != null)
-            finalScoreText.text = "Score: " + Score;
+            finalScoreText.text = Score.ToString();
 
         if (gameOverHighScoreText != null)
-            gameOverHighScoreText.text = "Best: " + HighScore;
+            gameOverHighScoreText.text = HighScore.ToString();
 
         if (gameOverPanel != null)
             gameOverPanel.SetActive(true);
 
         Time.timeScale = 0f;
     }
-
     public void RestartGame()
     {
         NewGame();
@@ -233,6 +234,11 @@ public class GameManager : MonoBehaviour
         text.transform.localScale *= scale;
         text.Setup(message, color);
     }
+
+    public void Gohome()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
     public void QuitGame()
     {
         Application.Quit();
@@ -240,4 +246,6 @@ public class GameManager : MonoBehaviour
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
     }
+
 }
+
