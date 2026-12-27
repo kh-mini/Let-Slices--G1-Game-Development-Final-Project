@@ -1,6 +1,6 @@
-
+using System.Collections;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,13 +10,31 @@ public class GameManager : MonoBehaviour
     public Blade blade;
     public Spawner spawner;
 
+    [Header("Knives (lives)")]
+    public int maxKnives = 3;
+    public GameObject[] knifeIcons;        // knife icons on screen
+    public GameObject knifeLostPopup;      // "You lost one knife!"
+    public float popupDuration = 1.5f;
+
+    [Header("Missed snacks")]
+    public int missesPerKnife = 5;         // misses allowed before losing a knife
+    public TMP_Text missText;              // shows "Misses left: 5"
+
     [Header("UI")]
-    public Text scoreText;
+    public TMP_Text scoreText;
+    public TMP_Text highScoreText;
     public GameObject gameOverPanel;
-    public Text finalScoreText;
+    public TMP_Text finalScoreText;
+    public TMP_Text gameOverHighScoreText;
 
     public int Score { get; private set; }
+    public int HighScore { get; private set; }
+    public int Knives { get; private set; }
+    public int MissesLeft { get; private set; }
     public bool IsGameOver { get; private set; }
+
+    private bool isRecovering;
+    private const string HighScoreKey = "HighScore";
 
     private void Awake()
     {
@@ -31,6 +49,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        HighScore = PlayerPrefs.GetInt(HighScoreKey, 0);
         NewGame();
     }
 
@@ -40,8 +59,67 @@ public class GameManager : MonoBehaviour
 
         Score += points;
 
-        if (scoreText != null)
-            scoreText.text = "Score: " + Score;
+        if (Score > HighScore)
+        {
+            HighScore = Score;
+            PlayerPrefs.SetInt(HighScoreKey, HighScore);
+            PlayerPrefs.Save();
+        }
+
+        UpdateScoreUI();
+    }
+
+    // Called by Fruit.cs when a snack falls off the screen without being sliced
+    public void MissSnack()
+    {
+        if (IsGameOver || isRecovering) return;
+
+        MissesLeft--;
+        UpdateMissUI();
+
+        if (MissesLeft <= 0)
+            LoseKnife();
+    }
+
+    // Called by Plate.cs when a boom object is sliced, and by MissSnack()
+    public void LoseKnife()
+    {
+        if (IsGameOver || isRecovering) return;
+
+        Knives--;
+        UpdateKnifeUI();
+        ClearScene();
+
+        // Reset the miss counter back to full after any lost knife
+        MissesLeft = missesPerKnife;
+        UpdateMissUI();
+
+        if (Knives <= 0)
+        {
+            GameOver();
+            return;
+        }
+
+        StartCoroutine(RecoverRoutine());
+    }
+
+    private IEnumerator RecoverRoutine()
+    {
+        isRecovering = true;
+        spawner.enabled = false;
+
+        if (knifeLostPopup != null)
+            knifeLostPopup.SetActive(true);
+
+        yield return new WaitForSeconds(popupDuration);
+
+        if (knifeLostPopup != null)
+            knifeLostPopup.SetActive(false);
+
+        if (!IsGameOver)
+            spawner.enabled = true;   // spawner waits 1 s, then continues
+
+        isRecovering = false;
     }
 
     public void GameOver()
@@ -49,12 +127,16 @@ public class GameManager : MonoBehaviour
         if (IsGameOver) return;
 
         IsGameOver = true;
+        SetHudVisible(false);
 
         blade.enabled = false;
         spawner.enabled = false;
 
         if (finalScoreText != null)
-            finalScoreText.text = "Final Score: " + Score;
+            finalScoreText.text = "Score: " + Score;
+
+        if (gameOverHighScoreText != null)
+            gameOverHighScoreText.text = "Best: " + HighScore;
 
         if (gameOverPanel != null)
             gameOverPanel.SetActive(true);
@@ -69,18 +151,28 @@ public class GameManager : MonoBehaviour
 
     private void NewGame()
     {
+        StopAllCoroutines();
+
         Time.timeScale = 1f;
 
         ClearScene();
 
         Score = 0;
+        Knives = maxKnives;
+        MissesLeft = missesPerKnife;
         IsGameOver = false;
-
-        if (scoreText != null)
-            scoreText.text = "Score: 0";
+        isRecovering = false;
 
         if (gameOverPanel != null)
-            gameOverPanel.SetActive(false);
+        {   
+        gameOverPanel.SetActive(false);
+        SetHudVisible(true);
+        }
+        if (knifeLostPopup != null) knifeLostPopup.SetActive(false);
+
+        UpdateScoreUI();
+        UpdateKnifeUI();
+        UpdateMissUI();
 
         blade.enabled = true;
         spawner.enabled = true;
@@ -88,14 +180,40 @@ public class GameManager : MonoBehaviour
 
     private void ClearScene()
     {
-        Fruit[] fruits = FindObjectsByType<Fruit>(FindObjectsSortMode.None);
-
-        foreach (Fruit fruit in fruits)
+        foreach (Fruit fruit in FindObjectsByType<Fruit>(FindObjectsSortMode.None))
             Destroy(fruit.gameObject);
 
-        Plate[] plates = FindObjectsByType<Plate>(FindObjectsSortMode.None);
-
-        foreach (Plate plate in plates)
+        foreach (Plate plate in FindObjectsByType<Plate>(FindObjectsSortMode.None))
             Destroy(plate.gameObject);
     }
+
+    private void UpdateScoreUI()
+    {
+        if (scoreText != null)
+            scoreText.text = "Score: " + Score;
+
+        if (highScoreText != null)
+            highScoreText.text = "Best: " + HighScore;
+    }
+
+    private void UpdateKnifeUI()
+    {
+        for (int i = 0; i < knifeIcons.Length; i++)
+        {
+            if (knifeIcons[i] != null)
+                knifeIcons[i].SetActive(i < Knives);
+        }
+    }
+
+    private void UpdateMissUI()
+    {
+        if (missText != null)
+            missText.text = "Misses left: " + MissesLeft;
+    }
+    private void SetHudVisible(bool visible)
+{
+    if (scoreText != null) scoreText.gameObject.SetActive(visible);
+    if (highScoreText != null) highScoreText.gameObject.SetActive(visible);
+    if (missText != null) missText.gameObject.SetActive(visible);
+}
 }

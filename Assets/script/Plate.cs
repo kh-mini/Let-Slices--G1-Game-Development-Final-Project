@@ -20,7 +20,7 @@ public class Plate : MonoBehaviour
                 GetComponent<Collider>().enabled = false;
 
                 if (GameManager.Instance != null)
-                    GameManager.Instance.GameOver();
+                    GameManager.Instance.LoseKnife();
             }
         }
     }

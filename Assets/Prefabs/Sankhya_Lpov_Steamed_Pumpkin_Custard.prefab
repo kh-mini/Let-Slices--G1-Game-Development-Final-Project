@@ -81,6 +81,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7d7655498d1ec0c4aa8d13a2f799665a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8223127728772941153}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7d7655498d1ec0c4aa8d13a2f799665a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5368211071289318958}
   m_SourcePrefab: {fileID: 100100000, guid: 7d7655498d1ec0c4aa8d13a2f799665a, type: 3}
 --- !u!1 &3865786775327054206 stripped
 GameObject:
@@ -151,3 +154,19 @@ MonoBehaviour:
   sliced: {fileID: 6025001513323161606, guid: 7ee25898cb2818f4ca1b3f0ec82c29b6, type: 3}
   points: 10
   juiceEffect: {fileID: 0}
+--- !u!114 &5368211071289318958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3865786775327054206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 481d92b69ec4bf04c89fd509766cc2f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Spin
+  minSpin: {x: 0, y: 0, z: -240}
+  maxSpin: {x: 0, y: 0, z: 240}
+  tumble: 0
+  tumbleSpeed: 120
