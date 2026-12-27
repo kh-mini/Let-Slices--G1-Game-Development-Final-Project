@@ -40,6 +40,9 @@ public class GameManager : MonoBehaviour
 
     private bool isRecovering;
     private const string HighScoreKey = "HighScore";
+    
+    public AudioSource audioSource;
+    public AudioClip cutSound;
 
     private void Awake()
     {
@@ -147,6 +150,11 @@ public class GameManager : MonoBehaviour
             gameOverPanel.SetActive(true);
 
         Time.timeScale = 0f;
+       
+        scoreText.enabled = false; 
+        highScoreText.enabled = false;
+    
+
     }
     public void RestartGame()
     {
@@ -177,9 +185,17 @@ public class GameManager : MonoBehaviour
         UpdateScoreUI();
         UpdateKnifeUI();
         UpdateMissUI();
+       
 
         blade.enabled = true;
         spawner.enabled = true;
+    }
+    public void PlayCutSound()
+    {
+        if (audioSource != null && cutSound != null)
+        {
+            audioSource.PlayOneShot(cutSound);
+        }
     }
 
     private void ClearScene()
