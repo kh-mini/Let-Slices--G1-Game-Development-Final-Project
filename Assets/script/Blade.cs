@@ -31,21 +31,27 @@ public class Blade : MonoBehaviour
         StopSlice();
     }
 
-    private void Update()
+   private void Update()
+ {
+    if (Time.timeScale == 0f)
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            StartSlice();
-        }
-        else if (Input.GetMouseButtonUp(0))
-        {
-            StopSlice();
-        }
-        else if (slicing)
-        {
-            ContinueSlice();
-        }
+        StopSlice();
+        return;
     }
+
+    if (Input.GetMouseButtonDown(0))
+    {
+        StartSlice();
+    }
+    else if (Input.GetMouseButtonUp(0))
+    {
+        StopSlice();
+    }
+    else if (slicing)
+    {
+        ContinueSlice();
+    }
+   }
 
     private void StartSlice()
     {
