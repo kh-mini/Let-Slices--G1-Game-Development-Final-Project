@@ -109,9 +109,18 @@ public class Fruit : MonoBehaviour
         {
             Rigidbody piece = pieces[i];
 
+            // Make sure physics is enabled
             piece.isKinematic = false;
+            piece.useGravity = true;
+
+            // Prevent excessive air resistance
+            piece.linearDamping = 0f;
+            piece.angularDamping = 0.05f;
+
+            // Inherit original snack movement
             piece.linearVelocity = originalVelocity;
 
+            // Separate the two halves
             Vector3 separationDirection = (i == 0)
                 ? -direction.normalized
                 : direction.normalized;
@@ -121,6 +130,7 @@ public class Fruit : MonoBehaviour
                 ForceMode.Impulse
             );
 
+            // Rotate the sliced pieces
             piece.AddTorque(
                 Random.Range(-3f, 3f),
                 Random.Range(-3f, 3f),

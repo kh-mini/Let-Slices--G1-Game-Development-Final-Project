@@ -2648,7 +2648,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95a81be6c9d47f64d9e8262eed6997fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Blade
-  sliceForce: 5
+  sliceForce: 1
   minSliceVelocity: 0.01
 --- !u!4 &1763714821
 Transform:
